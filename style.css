@@ -382,3 +382,17 @@ p{text-wrap:pretty}
  .section-intro::after{min-width:8px}
 }
 @media(prefers-reduced-motion:reduce){.nav nav a::after,.action-arrow{transition:none!important}}
+
+/* V13 — high-definition print plates and crisp, comfortable reading.
+   Keep the native browser rasterizer; no global filters or artificial sharpening. */
+:root{--muted:#59443F;--line:#BCA89C;--rule-soft:#CBB6AA}
+.hero-figure figcaption,.plate figcaption{font-size:.875rem;line-height:1.5}
+.case-meta,.project-footprint span,.background-group dt,.background-group dd span,
+.cert-issuer,.cert-status,.model-source{font-size:.875rem}
+.writing-band .essay-date,.writing-band .plate figcaption{color:#F0DDD2}
+.writing-band .essay-list h3{letter-spacing:-.018em}
+.text-action,.sub-action,.essay-list a,.cert-list a{ text-decoration-thickness:1.25px }
+@media(max-width:360px){
+ .project-footprint span{font-size:.8rem}
+ .hero-figure figcaption,.plate figcaption{font-size:.82rem}
+}
