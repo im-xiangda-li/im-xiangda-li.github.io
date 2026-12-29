@@ -3,6 +3,21 @@ const navLinks=[...document.querySelectorAll('.nav nav a')];
 const navSections=navLinks.map(a=>({a,section:document.getElementById(a.hash.slice(1))})).filter(x=>x.section);
 const masthead=document.querySelector('.masthead');
 let scheduled=false;
+// Measure the actual sticky masthead, including font loading and zoom.
+// Anchor jumps reserve its real height rather than a guessed breakpoint value.
+function measureMasthead(){
+  if(!masthead)return;
+  const height=Math.ceil(masthead.getBoundingClientRect().height);
+  document.documentElement.style.setProperty('--header-offset', (height+16)+'px');
+  queueSync();
+}
+if('ResizeObserver' in window && masthead){
+  const headerObserver=new ResizeObserver(measureMasthead);
+  headerObserver.observe(masthead);
+}
+window.addEventListener('resize',measureMasthead,{passive:true});
+window.addEventListener('load',measureMasthead);
+measureMasthead();
 function syncActive(){
   scheduled=false;
   const topPadding=Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0;
@@ -160,7 +175,7 @@ if(typeof dialog.showModal==='function'){
     trigger.setAttribute('aria-label','Explore '+heading.textContent.trim());
     trigger.setAttribute('aria-haspopup','dialog');
     trigger.append(...border.childNodes);
-    const hint=document.createElement('span');hint.className='motion-project-hint';hint.textContent='Explore +';hint.setAttribute('aria-hidden','true');trigger.append(hint);
+    const hint=document.createElement('span');hint.className='motion-project-hint';hint.textContent='Explore';const glyph=document.createElementNS('http://www.w3.org/2000/svg','svg');glyph.setAttribute('width','16');glyph.setAttribute('height','16');glyph.setAttribute('viewBox','0 0 24 24');glyph.setAttribute('fill','none');glyph.setAttribute('aria-hidden','true');const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d','M7 17 17 7M8 7h9v9');path.setAttribute('stroke','currentColor');path.setAttribute('stroke-width','1.6');path.setAttribute('stroke-linecap','round');path.setAttribute('stroke-linejoin','round');glyph.append(path);hint.append(glyph);hint.setAttribute('aria-hidden','true');trigger.append(hint);
     border.replaceWith(trigger);
     trigger.addEventListener('click',()=>openProject(trigger,article));
   }
