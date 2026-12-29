@@ -236,3 +236,8 @@ html[data-motion-direction]{overflow-x:clip}
 .hero-figure .art-border img{aspect-ratio:4/5;object-fit:contain;background:var(--paper)}
 @media(max-width:730px){.hero-figure .art-border img{aspect-ratio:3/4;object-position:center}}
 .plate img[src*="lattice-study"],.motion-sheet-art img[src*="lattice-study"]{aspect-ratio:1189/451;object-fit:contain}
+
+/* Preserve the full-width panoramic artworks in museum-style mounts. */
+.plate img[src*="vault-study"],.plate img[src*="models-study"]{aspect-ratio:3/1;object-fit:contain;background:var(--paper)}
+.motion-sheet-art img[src*="vault-study"]{aspect-ratio:1440/266;object-fit:contain}
+.motion-sheet-art img[src*="models-study"]{aspect-ratio:1440/257;object-fit:contain}
