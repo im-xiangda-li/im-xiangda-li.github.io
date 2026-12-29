@@ -156,3 +156,9 @@ a:focus-visible,summary:focus-visible{outline-color:var(--focus)}
 @media(max-width:360px){.cert-list h3{font-size:1.75rem}.nav nav a{padding-inline:2px}}
 .social-icons a[aria-label="Hugging Face profile"] img{filter:grayscale(1) sepia(.85) saturate(1.05) brightness(.76) contrast(1.25)}
 .social-icons a[aria-label="Hugging Face profile"]:hover img,.social-icons a[aria-label="Hugging Face profile"]:focus-visible img{filter:none}
+
+/* V8: source-linked metrics and clear credential fallback, retaining the archive palette. */
+.project-footprint p a{display:inline-block;padding-block:4px}
+.cert-list .cert-fallback{font-weight:400}
+@media(max-width:360px){.project-footprint b{font-size:clamp(1.55rem,7.4vw,1.85rem)}}
+@media(max-width:730px){.project-footprint{align-items:start}}
