@@ -210,3 +210,22 @@ a:focus-visible,summary:focus-visible{outline-color:var(--focus)}
 .motion-project-trigger,.motion-sheet-close{touch-action:manipulation;user-select:none;-webkit-user-select:none}
 
 html[data-motion-direction]{overflow-x:clip}
+
+ :root{color-scheme:light;--paper:#F7EFE6;--pale:#FFF8F1;--ink:#342424;--navy:#612D36;--blue:#782F42;--muted:#69534F;--line:#CFBEB0;--brass:#8B5924;--focus:#782F42;--dark:#632B39;--dark-focus:#F0D19A;--light:#F0DFD0}
+ .primary{background:#632B39;border-color:#632B39;color:#FFF8F1}.primary:hover{background:#763D4C;border-color:#763D4C}
+ ::selection{color:#FFF8F1;background:#632B39}
+ .hero-figure .art-border,.plate .art-border,.motion-sheet-art{background:#F0DFD0;border-color:#B59B91}
+ .portrait-intro .portrait{border-color:#B59B91;outline-color:#B59B91}
+ .writing-band{background:#45242D;color:#FFF3E4;border-color:#795861}
+ .writing-band .plate figcaption,.writing-band .essay-date{color:#E5D0C5}
+ .writing-band .art-border{border-color:#795861;background:#F0DFD0}
+ .writing-band .essay-list,.writing-band .essay-list article{border-color:#795861}
+ .writing-band .essay-list a{color:#F0D19A}
+ .writing-band a:focus-visible{outline-color:#F0D19A}
+ .background-group dd .affiliation-mark,.cert-list .affiliation-mark{background:#F0E2D6;border-color:#C3AA9F}
+ .social-icons a{background:#F0E2D6;border-color:#C3AA9F}
+ .social-icons a:hover{background:#F0DFD0;border-color:#B59B91}
+ .header-social a{background:transparent;border-color:transparent}
+ .motion-sheet-close,.motion-project-hint{background:#FFF8F1;color:#342424;border-color:#B59B91}
+ 
+ 
