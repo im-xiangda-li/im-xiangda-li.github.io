@@ -227,17 +227,7 @@ html[data-motion-direction]{overflow-x:clip}
  .social-icons a:hover{background:#F0DFD0;border-color:#B59B91}
  .header-social a{background:transparent;border-color:transparent}
  .motion-sheet-close,.motion-project-hint{background:#FFF8F1;color:#342424;border-color:#B59B91}
- 
- 
-/* Preserve the selected wide Florentine engraving. */
-.writing-art .art-border img{aspect-ratio:1011/502;object-fit:contain}
 
-/* Gallery mounts preserve the complete compositions selected by the owner. */
-.hero-figure .art-border img{aspect-ratio:4/5;object-fit:contain;background:var(--paper)}
-@media(max-width:730px){.hero-figure .art-border img{aspect-ratio:3/4;object-position:center}}
-.plate img[src*="lattice-study"],.motion-sheet-art img[src*="lattice-study"]{aspect-ratio:1189/451;object-fit:contain}
-
-/* Preserve the full-width panoramic artworks in museum-style mounts. */
-.plate img[src*="vault-study"],.plate img[src*="models-study"]{aspect-ratio:3/1;object-fit:contain;background:var(--paper)}
-.motion-sheet-art img[src*="vault-study"]{aspect-ratio:1440/266;object-fit:contain}
-.motion-sheet-art img[src*="models-study"]{aspect-ratio:1440/257;object-fit:contain}
+/* All six newly composed plates fill their native aspect ratios. */
+.hero-figure .art-border img{aspect-ratio:4/5;object-fit:cover;object-position:center}
+.plate img,.motion-sheet-art img{aspect-ratio:3/2;object-fit:cover}
