@@ -18,3 +18,172 @@ window.addEventListener('scroll',queueSync,{passive:true});
 window.addEventListener('resize',queueSync,{passive:true});
 window.addEventListener('load',queueSync);
 syncActive();
+
+// V9: directional navigation, artwork-to-detail continuity and tactile motion.
+// Native anchors remain the fallback; no dependency or scroll hijacking.
+const motionPreference=window.matchMedia('(prefers-reduced-motion: reduce)');
+let activeView=null;
+let navigationVersion=0;
+function jumpTo(target,hash){
+  if(location.hash!==hash)history.pushState(null,'',hash);
+  if(!target.hasAttribute('tabindex'))target.tabIndex=-1;
+  target.focus({preventScroll:true});
+  target.scrollIntoView({behavior:'instant',block:'start'});
+  syncActive();
+}
+for(const link of document.querySelectorAll('.nav nav a,.monogram,.hero-actions a[href^="#"]')){
+  link.addEventListener('click',event=>{
+    if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+    const target=document.getElementById(link.hash.slice(1));
+    if(!target||motionPreference.matches||typeof document.startViewTransition!=='function')return;
+    event.preventDefault();
+    const version=++navigationVersion;
+    activeView?.skipTransition();
+    const root=document.documentElement;
+    root.dataset.motionDirection=target.getBoundingClientRect().top<0?'back':'forward';
+    try{
+      const view=document.startViewTransition(()=>{
+        if(version===navigationVersion)jumpTo(target,link.hash);
+      });
+      activeView=view;
+      view.ready.catch(()=>{});
+      view.finished.catch(()=>{}).finally(()=>{
+        if(activeView===view){activeView=null;delete root.dataset.motionDirection;}
+      });
+    }catch{
+      jumpTo(target,link.hash);
+      delete root.dataset.motionDirection;
+    }
+  });
+}
+window.addEventListener('popstate',()=>{
+  ++navigationVersion;
+  activeView?.skipTransition();
+  queueSync();
+});
+
+// Keep the real artwork, links, and text in the document; the detail sheet
+// progressively enhances each existing project rather than creating fake routes.
+const dialog=document.createElement('dialog');
+dialog.className='motion-sheet';
+dialog.setAttribute('aria-labelledby','project-sheet-title');
+const panel=document.createElement('div');
+panel.className='motion-sheet-panel';
+const closeButton=document.createElement('button');
+closeButton.type='button';closeButton.className='motion-sheet-close';
+closeButton.textContent='Close';
+const sheetBody=document.createElement('div');
+sheetBody.className='motion-sheet-body';
+panel.append(closeButton,sheetBody);dialog.append(panel);document.body.append(dialog);
+let sourceTrigger=null,sourceImage=null,sheetImage=null,closing=false;
+let sheetAnimations=[];
+function stopSheetAnimations(){
+  for(const animation of sheetAnimations)animation.cancel();
+  sheetAnimations=[];
+  dialog.querySelector('.motion-ghost')?.remove();
+  if(sheetImage)sheetImage.style.visibility='';
+  if(sourceImage)sourceImage.style.visibility='';
+}
+function play(element,keyframes,options){
+  const animation=element.animate(keyframes,options);
+  sheetAnimations.push(animation);
+  return animation.finished.catch(()=>{});
+}
+const ease='cubic-bezier(.16,1,.3,1)';
+function moveArtwork(from,to,duration){
+  const start=from.getBoundingClientRect(),end=to.getBoundingClientRect();
+  if(!start.width||!end.width||start.bottom<=0||start.top>=innerHeight||end.bottom<=0||end.top>=innerHeight)return Promise.resolve();
+  const ghost=document.createElement('img');
+  ghost.alt='';ghost.setAttribute('aria-hidden','true');ghost.className='motion-ghost';
+  ghost.src=from.currentSrc||from.src;
+  Object.assign(ghost.style,{left:end.left+'px',top:end.top+'px',width:end.width+'px',height:end.height+'px'});
+  dialog.append(ghost);
+  sheetImage.style.visibility='hidden';sourceImage.style.visibility='hidden';
+  return play(ghost,[
+    {transform:`translate(${start.left-end.left}px,${start.top-end.top}px) scale(${start.width/end.width},${start.height/end.height})`},
+    {transform:'translate(0,0) scale(1)'}
+  ],{duration,easing:ease,fill:'both'}).finally(()=>{
+    if(ghost.isConnected){ghost.remove();if(sheetImage)sheetImage.style.visibility='';if(sourceImage)sourceImage.style.visibility='';}
+  });
+}
+function openProject(trigger,article){
+  if(dialog.open||closing)return;
+  sourceTrigger=trigger;sourceImage=trigger.querySelector('img');
+  for(const a of trigger.closest('figure').getAnimations?.()||[])a.cancel();
+  const copy=article.querySelector('.case-copy,.models-copy').cloneNode(true);
+  copy.className='motion-sheet-copy';
+  const heading=copy.querySelector('h3');
+  heading.id='project-sheet-title';
+  const art=document.createElement('figure');art.className='motion-sheet-art';
+  sheetImage=sourceImage.cloneNode(true);
+  sheetImage.removeAttribute('loading');sheetImage.setAttribute('sizes','(max-width: 640px) 90vw, 620px');
+  art.append(sheetImage);
+  sheetBody.replaceChildren(art,copy);
+  dialog.showModal();
+  document.documentElement.classList.add('motion-sheet-open');
+  panel.scrollTop=0;closeButton.focus({preventScroll:true});
+  if(motionPreference.matches||!panel.animate)return;
+  // Start and destination are measured in their settled layout; the ghost is
+  // outside the scrollable sheet, so it can travel without clipping.
+  moveArtwork(sourceImage,sheetImage,420);
+  const mobile=matchMedia('(max-width: 640px)').matches;
+  play(panel,[{transform:mobile?'translateY(100%)':'translateY(24px) scale(.97)'},{transform:'none'}],{duration:360,easing:ease});
+  play(copy,[{opacity:0},{opacity:1}],{duration:210,delay:55,easing:ease,fill:'both'});
+}
+function finishClose(){
+  stopSheetAnimations();
+  dialog.classList.remove('is-closing');dialog.close();
+  document.documentElement.classList.remove('motion-sheet-open');
+  sheetBody.replaceChildren();
+  sourceTrigger?.focus({preventScroll:true});
+  sourceTrigger=null;sourceImage=null;sheetImage=null;closing=false;
+}
+async function requestClose(){
+  if(!dialog.open||closing)return;
+  closing=true;stopSheetAnimations();
+  if(motionPreference.matches||!panel.animate){finishClose();return;}
+  dialog.classList.add('is-closing');
+  const travel=sourceImage&&sheetImage?moveArtwork(sheetImage,sourceImage,270):Promise.resolve();
+  const mobile=matchMedia('(max-width: 640px)').matches;
+  const fade=play(panel,[{opacity:1,transform:'none'},{opacity:1,transform:mobile?'translateY(70%)':'translateY(18px) scale(.98)',offset:.85},{opacity:0,transform:mobile?'translateY(100%)':'translateY(24px) scale(.97)'}],{duration:270,easing:'cubic-bezier(.4,0,1,1)',fill:'both'});
+  await Promise.all([fade,travel]);
+  if(closing)finishClose();
+}
+closeButton.addEventListener('click',requestClose);
+dialog.addEventListener('cancel',event=>{event.preventDefault();requestClose();});
+dialog.addEventListener('click',event=>{if(event.target===dialog)requestClose();});
+if(typeof dialog.showModal==='function'){
+  for(const article of document.querySelectorAll('#work article.case,#work article.model-section')){
+    const border=article.querySelector('.case-art .art-border');
+    const heading=article.querySelector('.case-copy h3,.models-copy h3');
+    if(!border||!heading)continue;
+    const trigger=document.createElement('button');
+    trigger.type='button';trigger.className='art-border motion-project-trigger';
+    trigger.setAttribute('aria-label','Explore '+heading.textContent.trim());
+    trigger.setAttribute('aria-haspopup','dialog');
+    trigger.append(...border.childNodes);
+    const hint=document.createElement('span');hint.className='motion-project-hint';hint.textContent='Explore +';hint.setAttribute('aria-hidden','true');trigger.append(hint);
+    border.replaceWith(trigger);
+    trigger.addEventListener('click',()=>openProject(trigger,article));
+  }
+}
+motionPreference.addEventListener?.('change',()=>{
+  if(!motionPreference.matches)return;
+  ++navigationVersion;activeView?.skipTransition();
+  if(closing)finishClose();else stopSheetAnimations();
+});
+
+// Reveal artwork once, never conceal content if JS or motion is unavailable.
+if('IntersectionObserver' in window && !motionPreference.matches){
+  const reveal=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      if(!entry.isIntersecting)continue;
+      reveal.unobserve(entry.target);
+      if(motionPreference.matches||activeView||dialog.open)continue;
+      entry.target.animate([{opacity:.82,transform:'translateY(9px)'},{opacity:1,transform:'none'}],{duration:380,easing:ease});
+    }
+  },{threshold:.18});
+  for(const art of document.querySelectorAll('.case-art,.writing-art,.about-art')){
+    if(art.getBoundingClientRect().top>innerHeight)reveal.observe(art);
+  }
+}
