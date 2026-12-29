@@ -231,3 +231,8 @@ html[data-motion-direction]{overflow-x:clip}
  
 /* Preserve the selected wide Florentine engraving. */
 .writing-art .art-border img{aspect-ratio:1011/502;object-fit:contain}
+
+/* Gallery mounts preserve the complete compositions selected by the owner. */
+.hero-figure .art-border img{aspect-ratio:4/5;object-fit:contain;background:var(--paper)}
+@media(max-width:730px){.hero-figure .art-border img{aspect-ratio:3/4;object-position:center}}
+.plate img[src*="lattice-study"],.motion-sheet-art img[src*="lattice-study"]{aspect-ratio:1189/451;object-fit:contain}
