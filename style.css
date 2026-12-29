@@ -229,3 +229,5 @@ html[data-motion-direction]{overflow-x:clip}
  .motion-sheet-close,.motion-project-hint{background:#FFF8F1;color:#342424;border-color:#B59B91}
  
  
+/* Preserve the selected wide Florentine engraving. */
+.writing-art .art-border img{aspect-ratio:1011/502;object-fit:contain}
