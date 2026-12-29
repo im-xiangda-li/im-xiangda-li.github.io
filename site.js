@@ -22,8 +22,7 @@ syncActive();
 // V9: directional navigation, artwork-to-detail continuity and tactile motion.
 // Native anchors remain the fallback; no dependency or scroll hijacking.
 const motionPreference=window.matchMedia('(prefers-reduced-motion: reduce)');
-let activeView=null;
-let navigationVersion=0;
+let activeNavigation=null;
 function jumpTo(target,hash){
   if(location.hash!==hash)history.pushState(null,'',hash);
   if(!target.hasAttribute('tabindex'))target.tabIndex=-1;
@@ -31,36 +30,34 @@ function jumpTo(target,hash){
   target.scrollIntoView({behavior:'instant',block:'start'});
   syncActive();
 }
+function cancelNavigation(){
+  activeNavigation?.cancel();activeNavigation=null;
+  delete document.documentElement.dataset.motionDirection;
+}
 for(const link of document.querySelectorAll('.nav nav a,.monogram,.hero-actions a[href^="#"]')){
   link.addEventListener('click',event=>{
     if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
     const target=document.getElementById(link.hash.slice(1));
-    if(!target||motionPreference.matches||typeof document.startViewTransition!=='function')return;
+    if(!target||motionPreference.matches||typeof target.animate!=='function')return;
     event.preventDefault();
-    const version=++navigationVersion;
-    activeView?.skipTransition();
+    cancelNavigation();
+    const back=target.getBoundingClientRect().top<0;
     const root=document.documentElement;
-    root.dataset.motionDirection=target.getBoundingClientRect().top<0?'back':'forward';
-    try{
-      const view=document.startViewTransition(()=>{
-        if(version===navigationVersion)jumpTo(target,link.hash);
-      });
-      activeView=view;
-      view.ready.catch(()=>{});
-      view.finished.catch(()=>{}).finally(()=>{
-        if(activeView===view){activeView=null;delete root.dataset.motionDirection;}
-      });
-    }catch{
-      jumpTo(target,link.hash);
-      delete root.dataset.motionDirection;
-    }
+    root.dataset.motionDirection=back?'back':'forward';
+    jumpTo(target,link.hash);
+    // Animate real content rather than a viewport snapshot: fast subsequent
+    // taps remain available during the transition on this single-page site.
+    const animation=target.animate([
+      {opacity:.86,transform:back?'translateX(-12px)':'translateX(12px)'},
+      {opacity:1,transform:'none'}
+    ],{duration:280,easing:'cubic-bezier(.16,1,.3,1)'});
+    activeNavigation=animation;
+    animation.finished.catch(()=>{}).finally(()=>{
+      if(activeNavigation===animation){activeNavigation=null;delete root.dataset.motionDirection;}
+    });
   });
 }
-window.addEventListener('popstate',()=>{
-  ++navigationVersion;
-  activeView?.skipTransition();
-  queueSync();
-});
+window.addEventListener('popstate',()=>{cancelNavigation();queueSync();});
 
 // Keep the real artwork, links, and text in the document; the detail sheet
 // progressively enhances each existing project rather than creating fake routes.
@@ -108,6 +105,7 @@ function moveArtwork(from,to,duration){
 }
 function openProject(trigger,article){
   if(dialog.open||closing)return;
+  cancelNavigation();
   sourceTrigger=trigger;sourceImage=trigger.querySelector('img');
   for(const a of trigger.closest('figure').getAnimations?.()||[])a.cancel();
   const copy=article.querySelector('.case-copy,.models-copy').cloneNode(true);
@@ -145,7 +143,7 @@ async function requestClose(){
   dialog.classList.add('is-closing');
   const travel=sourceImage&&sheetImage?moveArtwork(sheetImage,sourceImage,270):Promise.resolve();
   const mobile=matchMedia('(max-width: 640px)').matches;
-  const fade=play(panel,[{opacity:1,transform:'none'},{opacity:1,transform:mobile?'translateY(70%)':'translateY(18px) scale(.98)',offset:.85},{opacity:0,transform:mobile?'translateY(100%)':'translateY(24px) scale(.97)'}],{duration:270,easing:'cubic-bezier(.4,0,1,1)',fill:'both'});
+  const fade=play(panel,[{opacity:1,transform:'none'},{opacity:1,transform:mobile?'translateY(70%)':'translateY(18px) scale(.98)',offset:.85},{opacity:0,transform:mobile?'translateY(100%)':'translateY(24px) scale(.97)'}],{duration:270,easing:'cubic-bezier(.2,.8,.25,1)',fill:'both'});
   await Promise.all([fade,travel]);
   if(closing)finishClose();
 }
@@ -169,7 +167,7 @@ if(typeof dialog.showModal==='function'){
 }
 motionPreference.addEventListener?.('change',()=>{
   if(!motionPreference.matches)return;
-  ++navigationVersion;activeView?.skipTransition();
+  cancelNavigation();
   if(closing)finishClose();else stopSheetAnimations();
 });
 
@@ -179,7 +177,7 @@ if('IntersectionObserver' in window && !motionPreference.matches){
     for(const entry of entries){
       if(!entry.isIntersecting)continue;
       reveal.unobserve(entry.target);
-      if(motionPreference.matches||activeView||dialog.open)continue;
+      if(motionPreference.matches||activeNavigation||dialog.open)continue;
       entry.target.animate([{opacity:.82,transform:'translateY(9px)'},{opacity:1,transform:'none'}],{duration:380,easing:ease});
     }
   },{threshold:.18});
