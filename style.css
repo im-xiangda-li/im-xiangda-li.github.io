@@ -399,3 +399,11 @@ p{text-wrap:pretty}
 
 /* V13.1 — a clear, accessible contact link alongside the profile seals. */
 .footer .contact-link{color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+
+/* V13.2 — compact, accessible command examples, not decorative terminals. */
+.quickstart{min-width:0;margin-top:20px;border:1px solid var(--line);background:var(--pale)}
+.quickstart-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 12px;border-bottom:1px solid var(--rule-soft);font-size:.82rem;font-weight:700;color:var(--navy);min-height:44px}
+.copy-command{font:700 .82rem Manrope,Arial,sans-serif;color:var(--blue);background:transparent;border:0;text-decoration:underline;text-underline-offset:4px;min-height:44px;min-width:44px;cursor:pointer;padding:2px}
+.copy-command:focus-visible,.quickstart pre:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.quickstart pre{margin:0;padding:12px;overflow-x:auto;max-width:100%;font: .84rem/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2;color:var(--ink)}
+.case-copy .quickstart p.quickstart-note,.models-copy .quickstart p.quickstart-note,.motion-sheet-copy .quickstart p.quickstart-note{padding:0 12px 12px;margin:0;color:var(--muted);font-size:.82rem;line-height:1.5}

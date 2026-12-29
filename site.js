@@ -200,3 +200,23 @@ if('IntersectionObserver' in window && !motionPreference.matches){
     if(art.getBoundingClientRect().top>innerHeight)reveal.observe(art);
   }
 }
+
+// Copy buttons are progressive enhancements; the commands remain selectable
+// without JavaScript and the click delegation also works in cloned sheets.
+if(navigator.clipboard?.writeText){
+  for(const button of document.querySelectorAll('.copy-command'))button.hidden=false;
+  document.addEventListener('click',async event=>{
+    const button=event.target.closest('.copy-command');
+    if(!button)return;
+    const block=button.closest('.quickstart'),status=block.querySelector('.copy-status');
+    const code=block.querySelector('code').textContent;
+    try{
+      await navigator.clipboard.writeText(code);
+      button.textContent='Copied';status.textContent='Commands copied to clipboard.';
+      setTimeout(()=>{if(button.isConnected)button.textContent='Copy';},1800);
+    }catch{
+      status.textContent='Copy was unavailable. Select the commands and copy them manually.';
+      button.textContent='Try again';
+    }
+  });
+}
