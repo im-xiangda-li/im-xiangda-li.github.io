@@ -396,3 +396,6 @@ p{text-wrap:pretty}
  .project-footprint span{font-size:.8rem}
  .hero-figure figcaption,.plate figcaption{font-size:.82rem}
 }
+
+/* V13.1 — a clear, accessible contact link alongside the profile seals. */
+.footer .contact-link{color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:4px}
