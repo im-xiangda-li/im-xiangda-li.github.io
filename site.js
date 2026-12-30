@@ -37,29 +37,31 @@ syncActive();
 // V9: directional navigation, artwork-to-detail continuity and tactile motion.
 // Native anchors remain the fallback; no dependency or scroll hijacking.
 const motionPreference=window.matchMedia('(prefers-reduced-motion: reduce)');
+const navigationRoot=document.documentElement;
 let activeNavigation=null;
 function jumpTo(target,hash){
   if(location.hash!==hash)history.pushState(null,'',hash);
   if(!target.hasAttribute('tabindex'))target.tabIndex=-1;
   target.focus({preventScroll:true});
-  target.scrollIntoView({behavior:'instant',block:'start'});
+  target.scrollIntoView({behavior:'auto',block:'start'});
   syncActive();
 }
 function cancelNavigation(){
   activeNavigation?.cancel();activeNavigation=null;
   delete document.documentElement.dataset.motionDirection;
 }
-for(const link of document.querySelectorAll('.nav nav a,.monogram,.hero-actions a[href^="#"],.project-index a[href^="#"]')){
+for(const link of document.querySelectorAll('.nav nav a,.monogram,.hero-actions a[href^="#"],.project-index a[href^="#"],.footer-links a[href="#top"]')){
   link.addEventListener('click',event=>{
     if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
     const target=document.getElementById(link.hash.slice(1));
-    if(!target||motionPreference.matches||typeof target.animate!=='function')return;
+    if(!target)return;
     event.preventDefault();
     cancelNavigation();
     const back=target.getBoundingClientRect().top<0;
-    const root=document.documentElement;
-    root.dataset.motionDirection=back?'back':'forward';
     jumpTo(target,link.hash);
+    if(motionPreference.matches||typeof target.animate!=='function')return;
+    const root=navigationRoot;
+    root.dataset.motionDirection=back?'back':'forward';
     // Animate real content rather than a viewport snapshot: fast subsequent
     // taps remain available during the transition on this single-page site.
     const animation=target.animate([
@@ -72,7 +74,11 @@ for(const link of document.querySelectorAll('.nav nav a,.monogram,.hero-actions 
     });
   });
 }
+// Direct navigation already has its own short content transition. Avoid a
+// second, long smooth-scroll animation when the browser restores history.
+navigationRoot.classList.add('js-navigation');
 window.addEventListener('popstate',()=>{cancelNavigation();queueSync();});
+window.addEventListener('pageshow',measureMasthead);
 
 // Keep the real artwork, links, and text in the document; the detail sheet
 // progressively enhances each existing project rather than creating fake routes.
@@ -162,6 +168,9 @@ async function requestClose(){
   await Promise.all([fade,travel]);
   if(closing)finishClose();
 }
+// Back/Forward within this document must not leave a project overlay open
+// over a different section; native history owns the restored scroll position.
+window.addEventListener('popstate',()=>{if(dialog.open)finishClose();});
 closeButton.addEventListener('click',requestClose);
 dialog.addEventListener('cancel',event=>{event.preventDefault();requestClose();});
 dialog.addEventListener('click',event=>{if(event.target===dialog)requestClose();});

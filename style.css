@@ -597,3 +597,7 @@ p{text-wrap:pretty}
 @media(prefers-reduced-motion:reduce){.essay-action svg{transition:none}}
 
 .writing-band .essay-entry-copy .essay-date{font-weight:400}
+
+/* V13.9 — the existing short transition owns navigation; history restoration
+   stays native and immediate. Without JS, ordinary smooth anchors still work. */
+html.js-navigation{scroll-behavior:auto}
