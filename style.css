@@ -626,3 +626,19 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
  .background-group dd b{line-height:1.35}
  .background-group dd>div>span{margin-top:3px;line-height:1.5}
 }
+
+/* V13.13 — three unboxed figures, with a readable and tappable source line. */
+.project-footprint>div{align-self:stretch}
+.project-footprint .metric-break{display:none}
+.project-footprint .metric-snapshot{display:block;font-size:.82rem;line-height:1.55}
+.project-footprint .metric-sources{display:flex;flex-wrap:wrap;gap:0 8px}
+.project-footprint .metric-sources a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 3px;font-size:.86rem;text-underline-offset:4px}
+.project-footprint .metric-sources a:first-child{justify-content:flex-start;padding-left:0}
+@media(max-width:730px){
+ .project-footprint{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:12px;row-gap:17px}
+ .project-footprint>div+div{border-left:0;padding-left:0}
+ .project-footprint .metric-break{display:inline}
+ .project-footprint>div>span{font-size:.83rem;line-height:1.4}
+ .project-footprint p{padding-top:10px}
+ .project-footprint .metric-sources{gap:0 12px}
+}
