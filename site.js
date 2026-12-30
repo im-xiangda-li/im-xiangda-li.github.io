@@ -124,9 +124,11 @@ function moveArtwork(from,to,duration){
     if(ghost.isConnected){ghost.remove();if(sheetImage)sheetImage.style.visibility='';if(sourceImage)sourceImage.style.visibility='';}
   });
 }
-function openProject(trigger,article){
+function openProject(trigger,article,recordHistory=true){
   if(dialog.open||closing)return;
   cancelNavigation();
+  // The project sheet is one navigable step, even on the first page visit.
+  if(recordHistory)history.pushState({portfolioProject:article.id},'',location.href);
   sourceTrigger=trigger;sourceImage=trigger.querySelector('img');
   for(const a of trigger.closest('figure').getAnimations?.()||[])a.cancel();
   const copy=article.querySelector('.case-copy,.models-copy').cloneNode(true);
@@ -158,20 +160,46 @@ function finishClose(){
   sourceTrigger?.focus({preventScroll:true});
   sourceTrigger=null;sourceImage=null;sheetImage=null;closing=false;
 }
+function closeAndReturn(){
+  const ownHistory=history.state?.portfolioProject===sourceTrigger?.closest('article')?.id;
+  if(ownHistory)history.back();
+  else finishClose();
+}
 async function requestClose(){
   if(!dialog.open||closing)return;
   closing=true;stopSheetAnimations();
-  if(motionPreference.matches||!panel.animate){finishClose();return;}
+  if(motionPreference.matches||!panel.animate){closeAndReturn();return;}
   dialog.classList.add('is-closing');
   const travel=sourceImage&&sheetImage?moveArtwork(sheetImage,sourceImage,270):Promise.resolve();
   const mobile=matchMedia('(max-width: 640px)').matches;
   const fade=play(panel,[{opacity:1,transform:'none'},{opacity:1,transform:mobile?'translateY(70%)':'translateY(18px) scale(.98)',offset:.85},{opacity:0,transform:mobile?'translateY(100%)':'translateY(24px) scale(.97)'}],{duration:270,easing:'cubic-bezier(.2,.8,.25,1)',fill:'both'});
   await Promise.all([fade,travel]);
-  if(closing)finishClose();
+  if(closing)closeAndReturn();
 }
-// Back/Forward within this document must not leave a project overlay open
-// over a different section; native history owns the restored scroll position.
-window.addEventListener('popstate',()=>{if(dialog.open)finishClose();});
+// Back dismisses the sheet without leaving the site; Forward reopens it.
+// Native history owns the surrounding page's restored scroll position.
+function restoreProject(state){
+  const opener=dialog.open?sourceTrigger:null;
+  if(dialog.open)finishClose();
+  if(!state?.portfolioProject){
+    // On hash entries the browser may focus the anchor after popstate.
+    // Return keyboard focus to the opener after that native restoration.
+    if(opener){
+      const restoredUrl=location.href;
+      requestAnimationFrame(()=>{
+        if(!dialog.open&&location.href===restoredUrl&&
+           (document.activeElement===document.body||document.activeElement===document.getElementById(location.hash.slice(1)))){
+          opener.focus({preventScroll:true});
+        }
+      });
+    }
+    return;
+  }
+  const article=document.getElementById(state.portfolioProject);
+  const trigger=article?.querySelector('.motion-project-trigger');
+  if(trigger)openProject(trigger,article,false);
+}
+window.addEventListener('popstate',event=>restoreProject(event.state));
 closeButton.addEventListener('click',requestClose);
 dialog.addEventListener('cancel',event=>{event.preventDefault();requestClose();});
 dialog.addEventListener('click',event=>{if(event.target===dialog)requestClose();});
@@ -193,7 +221,7 @@ if(typeof dialog.showModal==='function'){
 motionPreference.addEventListener?.('change',()=>{
   if(!motionPreference.matches)return;
   cancelNavigation();
-  if(closing)finishClose();else stopSheetAnimations();
+  if(closing)closeAndReturn();else stopSheetAnimations();
 });
 
 // Reveal artwork once, never conceal content if JS or motion is unavailable.
@@ -254,3 +282,6 @@ if(navigator.clipboard?.writeText){
     }
   });
 }
+
+// Restore a project sheet only when reloading its own history entry.
+if(history.state?.portfolioProject)restoreProject(history.state);
