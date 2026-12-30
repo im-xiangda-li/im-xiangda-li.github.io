@@ -642,3 +642,17 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
  .project-footprint p{padding-top:10px}
  .project-footprint .metric-sources{gap:0 12px}
 }
+
+
+/* V13.15 — standalone text actions, with generous touch targets and
+   no boxes or extra ornament. Keep the existing embedded form unchanged. */
+.model-source{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px}
+.model-source a,.footer .contact-link,.contact-fallback a{
+ display:inline-flex;align-items:center;min-width:44px;min-height:44px;
+ line-height:1.45;text-underline-offset:4px;
+}
+.model-source a,.contact-fallback a{font-weight:700;color:var(--blue)}
+.footer-main .contact-alternative{margin-top:4px}
+.footer .contact-fallback{margin:0 0 4px;font-size:.875rem}
+.models-copy .model-source{margin-top:5px}
+.models-copy .model-source+.quickstart{margin-top:10px}
