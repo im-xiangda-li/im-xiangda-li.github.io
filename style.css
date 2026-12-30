@@ -601,3 +601,18 @@ p{text-wrap:pretty}
 /* V13.9 — the existing short transition owns navigation; history restoration
    stays native and immediate. Without JS, ordinary smooth anchors still work. */
 html.js-navigation{scroll-behavior:auto}
+
+/* V13.10: precise command controls, stable width in every feedback state. */
+.quickstart-head{padding-inline:14px;gap:12px}
+.quickstart .copy-command{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:0 0 100px;min-width:100px;min-height:44px;white-space:nowrap;text-decoration:none;border:1px solid transparent;border-radius:3px;padding-inline:6px}
+.quickstart .copy-command[hidden]{display:none}
+.copy-command svg{flex:none}
+.copy-command .copy-check{display:none}
+.copy-command[data-copy-state="success"] .copy-icon{display:none}
+.copy-command[data-copy-state="success"] .copy-check{display:block}
+.copy-command[data-copy-state="pending"]{cursor:wait;opacity:.8}
+.copy-command[data-copy-state="error"]{border-color:var(--line)}
+@media(hover:hover){.quickstart .copy-command:not([aria-disabled="true"]):hover{background:var(--light);border-color:var(--line)}}
+.quickstart pre{padding:14px;line-height:1.65;font-size:.875rem;user-select:text;-webkit-user-select:text}
+.quickstart .copy-status:not(.sr-only){display:block;padding:0 14px 12px;color:var(--ink);font-size:.82rem;line-height:1.5}
+.case-copy .quickstart p.quickstart-note,.models-copy .quickstart p.quickstart-note,.motion-sheet-copy .quickstart p.quickstart-note{padding-inline:14px}

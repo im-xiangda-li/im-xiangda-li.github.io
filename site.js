@@ -131,6 +131,7 @@ function openProject(trigger,article){
   for(const a of trigger.closest('figure').getAnimations?.()||[])a.cancel();
   const copy=article.querySelector('.case-copy,.models-copy').cloneNode(true);
   copy.className='motion-sheet-copy';
+  for(const button of copy.querySelectorAll('.copy-command'))resetCopyFeedback(button);
   const heading=copy.querySelector('h3');
   heading.id='project-sheet-title';
   const art=document.createElement('figure');art.className='motion-sheet-art';
@@ -210,22 +211,46 @@ if('IntersectionObserver' in window && !motionPreference.matches){
   }
 }
 
-// Copy buttons are progressive enhancements; the commands remain selectable
-// without JavaScript and the click delegation also works in cloned sheets.
+// Copy controls: each instance owns its feedback, including a freshly cloned
+// project sheet. A single pending clipboard request is allowed per control.
+const copyTimers=new WeakMap();
+function resetCopyFeedback(button){
+  clearTimeout(copyTimers.get(button));copyTimers.delete(button);
+  const status=button.closest('.quickstart').querySelector('.copy-status');
+  button.dataset.copyState='idle';
+  button.removeAttribute('aria-disabled');
+  button.querySelector('.copy-label').textContent='Copy';
+  button.setAttribute('aria-label','Copy '+button.dataset.copyName);
+  status.classList.add('sr-only');status.textContent='';
+}
+function copyFeedback(button,state,label,message=''){
+  const status=button.closest('.quickstart').querySelector('.copy-status');
+  button.dataset.copyState=state;
+  button.querySelector('.copy-label').textContent=label;
+  button.setAttribute('aria-label',label+' '+button.dataset.copyName);
+  status.classList.toggle('sr-only',state!=='error');status.textContent=message;
+}
 if(navigator.clipboard?.writeText){
-  for(const button of document.querySelectorAll('.copy-command'))button.hidden=false;
+  for(const button of document.querySelectorAll('.copy-command')){
+    resetCopyFeedback(button);button.hidden=false;
+  }
   document.addEventListener('click',async event=>{
     const button=event.target.closest('.copy-command');
-    if(!button)return;
-    const block=button.closest('.quickstart'),status=block.querySelector('.copy-status');
-    const code=block.querySelector('code').textContent;
+    if(!button||button.dataset.copyState==='pending')return;
+    resetCopyFeedback(button);
+    const code=button.closest('.quickstart').querySelector('code').textContent;
+    button.setAttribute('aria-disabled','true');
+    copyFeedback(button,'pending','Copying…');
     try{
       await navigator.clipboard.writeText(code);
-      button.textContent='Copied';status.textContent='Commands copied to clipboard.';
-      setTimeout(()=>{if(button.isConnected)button.textContent='Copy';},1800);
+      if(!button.isConnected)return;
+      copyFeedback(button,'success','Copied','Commands copied to clipboard.');
+      copyTimers.set(button,setTimeout(()=>resetCopyFeedback(button),2500));
     }catch{
-      status.textContent='Copy was unavailable. Select the commands and copy them manually.';
-      button.textContent='Try again';
+      if(!button.isConnected)return;
+      copyFeedback(button,'error','Retry','Copy unavailable. Select the commands above and copy them manually.');
+    }finally{
+      button.removeAttribute('aria-disabled');
     }
   });
 }
