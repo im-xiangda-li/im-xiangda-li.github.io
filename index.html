@@ -22,8 +22,8 @@
 <link rel="preload" as="image" imagesrcset="assets/classical-study-480.webp?v=11 480w, assets/classical-study-800.webp?v=13 800w, assets/classical-study-hd.webp?v=13 1122w" imagesizes="(max-width: 360px) calc(100vw - 46px), (max-width: 730px) calc(100vw - 56px), min(40vw, 516px)">
 <link rel="preload" href="assets/fonts/cormorant-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/manrope.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="style.css?v=13.6">
-<script defer src="site.js?v=13.2"></script>
+<link rel="stylesheet" href="style.css?v=13.7">
+<script defer src="site.js?v=13.7"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -51,13 +51,23 @@
 
  <section id="work" class="frame work" aria-labelledby="work-heading">
   <div class="section-intro"><h2 id="work-heading">Selected work.</h2></div>
-  <article class="case">
+  <nav class="project-index" aria-label="Jump to selected work">
+   <a href="#proxmox">ProxmoxMCP-Plus</a>
+   <a href="#lattice">LatticeMarket</a>
+   <a href="#model-research">Model research</a>
+   <a href="#banking">AI in banking</a>
+  </nav>
+  <article id="proxmox" class="case">
    <figure class="case-art plate"><div class="art-border"><img src="assets/vault-study-hd.webp?v=13" srcset="assets/vault-study-480.webp?v=11.1 480w, assets/vault-study-800.webp?v=13 800w, assets/vault-study-hd.webp?v=13 1536w" sizes="(max-width: 360px) calc(100vw - 46px), (max-width: 730px) calc(100vw - 56px), min(47vw, 645px)" width="1536" height="1024" alt="Graphite engineering engraving of interconnected modular computing racks, with a classical architectural setting." loading="lazy" decoding="async"></div><figcaption>The architecture of orchestration</figcaption></figure>
    <div class="case-copy">
     <p class="case-meta">Open-source project <span>May 2025–present</span></p>
     <h3>ProxmoxMCP-Plus</h3>
     <p class="case-lead">Open-source MCP and OpenAPI control plane for Proxmox virtualization.</p>
     
+    <div class="case-links">
+    <a class="text-action" href="https://github.com/im-xiangda-li/ProxmoxMCP-Plus" target="_blank" rel="noopener noreferrer">View the repository<span class="sr-only">: ProxmoxMCP-Plus</span></a>
+    <a class="sub-action" href="https://github.com/im-xiangda-li/ProxmoxMCP-Plus/wiki" target="_blank" rel="noopener noreferrer">Project documentation</a>
+    </div>
     <div class="quickstart">
       <div class="quickstart-head"><span>Quick start</span><button type="button" class="copy-command" hidden>Copy</button></div>
       <pre tabindex="0" role="region" aria-label="Quick start commands"><code>pip install proxmox-mcp-plus
@@ -65,8 +75,7 @@ proxmox-mcp-plus</code></pre>
       <p class="quickstart-note">Configure your Proxmox API token and connection first; see the documentation.</p>
       <span class="sr-only copy-status" role="status"></span>
     </div>
-    <a class="text-action" href="https://github.com/im-xiangda-li/ProxmoxMCP-Plus" target="_blank" rel="noopener noreferrer">View the repository<span class="sr-only">: ProxmoxMCP-Plus</span></a>
-    <a class="sub-action" href="https://github.com/im-xiangda-li/ProxmoxMCP-Plus/wiki" target="_blank" rel="noopener noreferrer">Project documentation</a>
+
    </div>
   </article>
   <div class="project-footprint">
@@ -81,17 +90,18 @@ proxmox-mcp-plus</code></pre>
     <details><summary>Persistent jobs <span class="detail-icon" aria-hidden="true"></span></summary><p>Track, inspect and manage long-running jobs.</p></details>
    </div>
   </div>
-  <article class="case case-secondary lattice-case">
+  <article id="lattice" class="case case-secondary lattice-case">
     <figure class="case-art plate"><div class="art-border"><img src="assets/lattice-study-hd.webp?v=13" srcset="assets/lattice-study-480.webp?v=11.3 480w, assets/lattice-study-800.webp?v=13 800w, assets/lattice-study-hd.webp?v=13 1536w" sizes="(max-width: 360px) calc(100vw - 46px), (max-width: 730px) calc(100vw - 56px), min(47vw, 645px)" width="1536" height="1024" alt="Classical graphite engraving of a Florentine mercantile exchange with a rhythmic arcaded facade and geometric stone paving." loading="lazy" decoding="async"></div><figcaption>Patterns of trust</figcaption></figure>
-    <div class="case-copy"><p class="case-meta">Solo hackathon project <span>ETHGlobal · 2026</span></p><h3>LatticeMarket</h3><p class="case-lead">Post-quantum verifiable agent-to-agent commerce protocol.</p><p class="project-tech">ERC-8004 / ERC-8183 · AP2 · ML-DSA-44 · Hedera &amp; ENS</p><a class="text-action" href="https://github.com/im-xiangda-li/lattice-market" target="_blank" rel="noopener noreferrer">View the repository<span class="sr-only">: LatticeMarket</span></a><a class="sub-action" href="https://im-xiangda-li.github.io/lattice-market/" target="_blank" rel="noopener noreferrer">Interactive console</a></div>
+    <div class="case-copy"><p class="case-meta">Solo hackathon project <span>ETHGlobal · 2026</span></p><h3>LatticeMarket</h3><p class="case-lead">Post-quantum verifiable agent-to-agent commerce protocol.</p><p class="project-tech">ERC-8004 / ERC-8183 · AP2 · ML-DSA-44 · Hedera &amp; ENS</p><div class="case-links"><a class="text-action" href="https://github.com/im-xiangda-li/lattice-market" target="_blank" rel="noopener noreferrer">View the repository<span class="sr-only">: LatticeMarket</span></a><a class="sub-action" href="https://im-xiangda-li.github.io/lattice-market/" target="_blank" rel="noopener noreferrer">Interactive console</a></div></div>
   </article>
-  <article class="model-section">
+  <article id="model-research" class="model-section">
     <figure class="case-art plate"><div class="art-border"><img src="assets/models-study-hd.webp?v=13" srcset="assets/models-study-480.webp?v=11 480w, assets/models-study-800.webp?v=13 800w, assets/models-study-hd.webp?v=13 1536w" sizes="(max-width: 360px) calc(100vw - 46px), (max-width: 730px) calc(100vw - 56px), min(47vw, 645px)" width="1536" height="1024" alt="Renaissance-style graphite engraving of four scholars discussing a manuscript in a classical courtyard." loading="lazy" decoding="async"></div><figcaption>A dialogue on knowledge</figcaption></figure>
     <div class="models-copy"><p class="case-meta">Hugging Face <span>Selected models</span></p><h3>Model research.</h3><p class="case-lead">Selected fine-tuned model releases.</p>
       <dl class="model-list">
         <div><dt><a href="https://huggingface.co/RekklesAI/PsyCare1.0-Llama3.1-8B" target="_blank" rel="noopener noreferrer">PsyCare · Llama 3.1 8B</a></dt><dd>2,084</dd></div>
         <div><dt><a href="https://huggingface.co/RekklesAI/LogicFlow-Gemma-3-27b-thinking" target="_blank" rel="noopener noreferrer">LogicFlow · Gemma 3 27B</a></dt><dd>730</dd></div>
       </dl>
+      <p class="model-source">Lifetime downloads · 29 Dec 2026 · <a href="https://huggingface.co/RekklesAI/models" target="_blank" rel="noopener noreferrer">Hugging Face</a></p>
       <div class="quickstart">
       <div class="quickstart-head"><span>Serve LogicFlow locally</span><button type="button" class="copy-command" hidden>Copy</button></div>
       <pre tabindex="0" role="region" aria-label="Serve LogicFlow locally commands"><code>pip install vllm
@@ -100,10 +110,10 @@ vllm serve RekklesAI/LogicFlow-Gemma-3-27b-thinking \
       <p class="quickstart-note">Requires a compatible GPU with sufficient memory. See the model card for alternatives.</p>
       <span class="sr-only copy-status" role="status"></span>
     </div>
-      <p class="model-source">Lifetime downloads · 29 Dec 2026 · <a href="https://huggingface.co/RekklesAI/models" target="_blank" rel="noopener noreferrer">Hugging Face</a></p>
+
     </div>
   </article>
-  <article class="enterprise"><div class="enterprise-title"><span>Westpac Group</span><h3>AI in banking.</h3></div><div><p class="enterprise-lead">AI engineering in banking technology.</p><a class="text-action" href="https://www.linkedin.com/in/xiangda/" target="_blank" rel="noopener noreferrer">Professional experience</a></div></article>
+  <article id="banking" class="enterprise"><div class="enterprise-title"><span>Westpac Group</span><h3>AI in banking.</h3></div><div><p class="enterprise-lead">AI engineering in banking technology.</p><a class="text-action" href="https://www.linkedin.com/in/xiangda/" target="_blank" rel="noopener noreferrer">Professional experience</a></div></article>
  </section>
 
  <section id="posts" class="writing-band" aria-labelledby="posts-heading"><div class="frame essays">
@@ -118,12 +128,16 @@ vllm serve RekklesAI/LogicFlow-Gemma-3-27b-thinking \
 
  <section id="about" class="about" aria-labelledby="about-heading">
   <div class="frame about-inner">
-   <div class="about-profile"><h2 id="about-heading">About me.</h2><p class="about-lead">Life beyond work.</p>
-    <p>I like learning by trying things for myself. These are the subjects I keep coming back to.</p>
+   <div class="about-profile"><h2 id="about-heading">About me.</h2><p class="about-lead">Engineer. Maintainer.<br>Independent researcher.</p></div>
 
+   <figure class="about-art plate"><div class="art-border"><img src="assets/library-study-hd.webp?v=13" srcset="assets/library-study-480.webp?v=11 480w, assets/library-study-800.webp?v=13 800w, assets/library-study-hd.webp?v=13 1536w" sizes="(max-width: 360px) calc(100vw - 46px), (max-width: 730px) calc(100vw - 56px), (max-width: 960px) 620px, min(43vw, 550px)" width="1536" height="1024" alt="An engraved Renaissance library with a vaulted ceiling, stairway, and small drawing desk." loading="lazy" decoding="async"></div><figcaption>The quiet work of learning</figcaption></figure>
+   <div class="background">
+   <section class="background-group" aria-labelledby="experience-title"><h3 id="experience-title">Experience</h3><dl><div><dt>Nov 2026–<br>Present</dt><dd><span class="affiliation-mark"><img src="assets/affiliations/westpac.png" width="100" height="100" alt="" loading="lazy" decoding="async"></span><div><b>Westpac Group</b><span>Senior Engineer · Gold Coast</span></div></dd></div><div><dt>Nov 2025–<br>Nov 2026</dt><dd><span class="affiliation-mark"><img src="assets/affiliations/westpac.png" width="100" height="100" alt="" loading="lazy" decoding="async"></span><div><b>Westpac Group</b><span>AI Engineer</span></div></dd></div><div><dt>May 2024–<br>Nov 2025</dt><dd><span class="affiliation-mark"><img src="assets/affiliations/hyperscalers.png" width="100" height="100" alt="" loading="lazy" decoding="async"></span><div><b>HYPERSCALERS</b><span>Software Engineer · Canberra</span></div></dd></div></dl></section>
+   <section class="background-group" aria-labelledby="education-title"><h3 id="education-title">Education</h3><dl><div><dt>2022–2023</dt><dd><span class="affiliation-mark"><img src="assets/affiliations/anu.png" width="100" height="100" alt="" loading="lazy" decoding="async"></span><div><b>The Australian National University</b><span>Master of Computing</span></div></dd></div><div><dt>2020–2021</dt><dd><span class="affiliation-mark"><img src="assets/affiliations/uow.png" width="100" height="100" alt="" loading="lazy" decoding="async"></span><div><b>University of Wollongong</b><span>Bachelor of Engineering (Honours)</span></div></dd></div><div><dt>2017–2019</dt><dd><span class="affiliation-mark"><img src="assets/affiliations/tianjin.png" width="100" height="100" alt="" loading="lazy" decoding="async"></span><div><b>Tianjin Polytechnic University</b><span>Bachelor of Engineering</span></div></dd></div><div><dt>2025–2026</dt><dd><span class="affiliation-mark"><img src="assets/affiliations/qiba.png" width="100" height="100" alt="" loading="lazy" decoding="async"></span><div><b>QIBA</b><span>ACS Professional Year Program in ICT</span></div></dd></div></dl></section>
    </div>
    <section class="personal-interests" aria-labelledby="interests-heading">
-    <h3 id="interests-heading">Things I'm interested in</h3>
+    <h3 id="interests-heading">Life beyond work.</h3>
+    <p class="interest-intro">I like learning by trying things for myself. These are the subjects I keep coming back to.</p>
     <ol class="interest-index">
      <li><span class="interest-number" aria-hidden="true">01</span><div><h4>Strength training</h4><p>I lift regularly and take an interest in nutrition, recovery and long-term fitness.</p></div></li>
      <li><span class="interest-number" aria-hidden="true">02</span><div><h4>Futures studies</h4><p>How might AI and emerging technologies change the way we live, work and organise society?</p></div></li>
@@ -133,11 +147,6 @@ vllm serve RekklesAI/LogicFlow-Gemma-3-27b-thinking \
      <li><span class="interest-number" aria-hidden="true">06</span><div><h4>Games &amp; mysteries</h4><p>I enjoy story-driven video games and murder-mystery games, especially when strategy or deduction matters.</p></div></li>
     </ol>
    </section>
-   <figure class="about-art plate"><div class="art-border"><img src="assets/library-study-hd.webp?v=13" srcset="assets/library-study-480.webp?v=11 480w, assets/library-study-800.webp?v=13 800w, assets/library-study-hd.webp?v=13 1536w" sizes="(max-width: 360px) calc(100vw - 46px), (max-width: 730px) calc(100vw - 56px), (max-width: 960px) 620px, min(43vw, 550px)" width="1536" height="1024" alt="An engraved Renaissance library with a vaulted ceiling, stairway, and small drawing desk." loading="lazy" decoding="async"></div><figcaption>The quiet work of learning</figcaption></figure>
-   <div class="background">
-   <section class="background-group" aria-labelledby="experience-title"><h3 id="experience-title">Experience</h3><dl><div><dt>Nov 2026–<br>Present</dt><dd><span class="affiliation-mark"><img src="assets/affiliations/westpac.png" width="100" height="100" alt="" loading="lazy" decoding="async"></span><div><b>Westpac Group</b><span>Senior Engineer · Gold Coast</span></div></dd></div><div><dt>Nov 2025–<br>Nov 2026</dt><dd><span class="affiliation-mark"><img src="assets/affiliations/westpac.png" width="100" height="100" alt="" loading="lazy" decoding="async"></span><div><b>Westpac Group</b><span>AI Engineer</span></div></dd></div><div><dt>May 2024–<br>Nov 2025</dt><dd><span class="affiliation-mark"><img src="assets/affiliations/hyperscalers.png" width="100" height="100" alt="" loading="lazy" decoding="async"></span><div><b>HYPERSCALERS</b><span>Software Engineer · Canberra</span></div></dd></div></dl></section>
-   <section class="background-group" aria-labelledby="education-title"><h3 id="education-title">Education</h3><dl><div><dt>2022–2023</dt><dd><span class="affiliation-mark"><img src="assets/affiliations/anu.png" width="100" height="100" alt="" loading="lazy" decoding="async"></span><div><b>The Australian National University</b><span>Master of Computing</span></div></dd></div><div><dt>2020–2021</dt><dd><span class="affiliation-mark"><img src="assets/affiliations/uow.png" width="100" height="100" alt="" loading="lazy" decoding="async"></span><div><b>University of Wollongong</b><span>Bachelor of Engineering (Honours)</span></div></dd></div><div><dt>2017–2019</dt><dd><span class="affiliation-mark"><img src="assets/affiliations/tianjin.png" width="100" height="100" alt="" loading="lazy" decoding="async"></span><div><b>Tianjin Polytechnic University</b><span>Bachelor of Engineering</span></div></dd></div><div><dt>2025–2026</dt><dd><span class="affiliation-mark"><img src="assets/affiliations/qiba.png" width="100" height="100" alt="" loading="lazy" decoding="async"></span><div><b>QIBA</b><span>ACS Professional Year Program in ICT</span></div></dd></div></dl></section>
-   </div>
   </div>
  </section>
 <section id="certifications" class="frame certifications" aria-labelledby="cert-heading">

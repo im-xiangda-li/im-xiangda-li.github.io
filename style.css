@@ -487,3 +487,61 @@ p{text-wrap:pretty}
  .personal-interests h3{margin-bottom:12px}
  .about-inner>.about-art{margin-top:0}
 }
+
+/* V13.7 — work as an editorial catalogue: faster paths to the actual projects. */
+.work>.section-intro{margin-bottom:clamp(16px,2vw,25px)}
+.project-index{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:0;
+ border-block:1px solid var(--line);
+ margin-bottom:clamp(23px,3.1vw,42px);
+}
+.project-index a{
+ display:flex;
+ align-items:center;
+ min-height:48px;
+ padding:8px clamp(8px,1.3vw,18px);
+ font-size:.92rem;
+ font-weight:600;
+ line-height:1.4;
+ color:var(--blue);
+ text-decoration:none;
+ text-underline-offset:4px;
+}
+.project-index a+ a{border-inline-start:1px solid var(--line)}
+.project-index a:hover,.project-index a:focus-visible{text-decoration:underline;background:var(--light)}
+.project-index a:focus-visible{outline-offset:-3px}
+.work article[id]{scroll-margin-top:12px}
+.case-links{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;margin-top:10px}
+.case-links .text-action,.case-links .sub-action{margin:0;min-height:44px}
+.case-links+.quickstart{margin-top:10px}
+.models-copy .model-source{margin-top:10px;line-height:1.5}
+.models-copy .model-source+.quickstart{margin-top:16px}
+@media(max-width:730px){
+ .project-index{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:22px}
+ .project-index a{padding-inline:10px;min-height:44px;font-size:.875rem}
+ .project-index a:nth-child(3){border-inline-start:0}
+ .project-index a:nth-child(n+3){border-top:1px solid var(--line)}
+ .case-links{gap:0 16px;margin-top:8px}
+ .case-links+.quickstart{margin-top:8px}
+}
+@media(max-width:360px){
+ .project-index a{padding-inline:8px;font-size:.82rem}
+}
+
+/* Professional background precedes personal interests on every screen. */
+.about-inner{
+ grid-template-areas:"intro history" "engraving history" "interests interests";
+ grid-template-rows:auto 1fr auto;
+}
+.about-inner>.background{grid-area:history;display:block;border:0;padding:0;margin:0}
+.about-inner>.background .background-group+.background-group{margin-top:32px}
+.about-inner>.personal-interests{grid-area:interests;margin-top:clamp(16px,3vw,40px);padding-top:clamp(24px,3vw,42px);border-top:1px solid var(--line)}
+.about .interest-intro{margin:0 0 18px;max-width:64ch;text-wrap:pretty}
+.interest-index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(32px,6vw,88px)}
+@media(max-width:960px){
+ .about-inner{grid-template-areas:"intro" "engraving" "history" "interests";grid-template-rows:auto}
+ .about-inner>.personal-interests{margin-top:0}
+ .interest-index{grid-template-columns:1fr}
+}
