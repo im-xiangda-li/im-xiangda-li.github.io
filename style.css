@@ -596,3 +596,33 @@ footer[id][tabindex="-1"]:focus{outline:none}
 
 /* Suppress Safari’s transient blue tap highlight; keyboard focus remains. */
 a,button,summary{-webkit-tap-highlight-color:transparent}
+
+/* V13.12 — curriculum entries read like editorial records on narrow screens.
+   Dates belong to each record, rather than stealing space in a left column. */
+@media(max-width:580px){
+ .background-group dl>div{
+  grid-template-columns:43px minmax(0,1fr);
+  grid-template-rows:auto auto;
+  column-gap:12px;
+  row-gap:3px;
+  padding-block:13px;
+  align-items:start;
+ }
+ .background-group dd{
+  grid-column:1/-1;
+  grid-row:1;
+  grid-template-columns:43px minmax(0,1fr);
+  gap:12px;
+  align-items:start;
+ }
+ .background-group dt{
+  grid-column:2;
+  grid-row:2;
+  font-size:.82rem;
+  line-height:1.4;
+  white-space:normal;
+ }
+ .background-group dt br{display:none}
+ .background-group dd b{line-height:1.35}
+ .background-group dd>div>span{margin-top:3px;line-height:1.5}
+}
