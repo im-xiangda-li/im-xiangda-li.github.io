@@ -490,28 +490,6 @@ p{text-wrap:pretty}
 
 /* V13.7 — work as an editorial catalogue: faster paths to the actual projects. */
 .work>.section-intro{margin-bottom:clamp(16px,2vw,25px)}
-.project-index{
- display:grid;
- grid-template-columns:repeat(4,minmax(0,1fr));
- gap:0;
- border-block:1px solid var(--line);
- margin-bottom:clamp(23px,3.1vw,42px);
-}
-.project-index a{
- display:flex;
- align-items:center;
- min-height:48px;
- padding:8px clamp(8px,1.3vw,18px);
- font-size:.92rem;
- font-weight:600;
- line-height:1.4;
- color:var(--blue);
- text-decoration:none;
- text-underline-offset:4px;
-}
-.project-index a+ a{border-inline-start:1px solid var(--line)}
-.project-index a:hover,.project-index a:focus-visible{text-decoration:underline;background:var(--light)}
-.project-index a:focus-visible{outline-offset:-3px}
 .work article[id]{scroll-margin-top:12px}
 .case-links{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;margin-top:10px}
 .case-links .text-action,.case-links .sub-action{margin:0;min-height:44px}
@@ -519,15 +497,8 @@ p{text-wrap:pretty}
 .models-copy .model-source{margin-top:10px;line-height:1.5}
 .models-copy .model-source+.quickstart{margin-top:16px}
 @media(max-width:730px){
- .project-index{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:22px}
- .project-index a{padding-inline:10px;min-height:44px;font-size:.875rem}
- .project-index a:nth-child(3){border-inline-start:0}
- .project-index a:nth-child(n+3){border-top:1px solid var(--line)}
  .case-links{gap:0 16px;margin-top:8px}
  .case-links+.quickstart{margin-top:8px}
-}
-@media(max-width:360px){
- .project-index a{padding-inline:8px;font-size:.82rem}
 }
 
 /* Professional background precedes personal interests on every screen. */
@@ -616,3 +587,12 @@ html.js-navigation{scroll-behavior:auto}
 .quickstart pre{padding:14px;line-height:1.65;font-size:.875rem;user-select:text;-webkit-user-select:text}
 .quickstart .copy-status:not(.sr-only){display:block;padding:0 14px 12px;color:var(--ink);font-size:.82rem;line-height:1.5}
 .case-copy .quickstart p.quickstart-note,.models-copy .quickstart p.quickstart-note,.motion-sheet-copy .quickstart p.quickstart-note{padding-inline:14px}
+
+/* No browser-default perimeter on anchor destinations. Real interactive
+   elements retain clearly visible, palette-matched keyboard focus. */
+main section[id][tabindex="-1"]:focus,
+main article[id][tabindex="-1"]:focus,
+footer[id][tabindex="-1"]:focus{outline:none}
+
+/* Suppress Safari’s transient blue tap highlight; keyboard focus remains. */
+a,button,summary{-webkit-tap-highlight-color:transparent}

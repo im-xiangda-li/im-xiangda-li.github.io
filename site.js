@@ -50,7 +50,7 @@ function cancelNavigation(){
   activeNavigation?.cancel();activeNavigation=null;
   delete document.documentElement.dataset.motionDirection;
 }
-for(const link of document.querySelectorAll('.nav nav a,.monogram,.hero-actions a[href^="#"],.project-index a[href^="#"],.footer-links a[href="#top"]')){
+for(const link of document.querySelectorAll('.nav nav a,.monogram,.hero-actions a[href^="#"],.footer-links a[href="#top"]')){
   link.addEventListener('click',event=>{
     if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
     const target=document.getElementById(link.hash.slice(1));
