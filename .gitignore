@@ -1,0 +1,13 @@
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+service-account*.json
+secrets.json
+# Local tooling
+.DS_Store
+node_modules/
+__pycache__/
